@@ -1,0 +1,48 @@
+@startuml
+class Main {
+    +main(String[]) : void
+}
+interface TripPlanner {
+    +setDestination(String destination) : void
+    +setDuration(int duration) : void
+    +setAccommodation(String accommodation) : void
+    +addActivity(String activity) : void
+    +describe() : void
+}
+class StandardTripPlanner {
+    -String destination
+    -int duration
+    -String accommodation
+    -String activity
+
+    +setDestination(String destination) : void
+    +setDuration(int duration) : void
+    +setAccommodation(String accommodation) : void
+    +addActivity(String activity) : void
+    +showPlan() : void
+}
+class TripPlannerAdapter {
+    -adaptee: StandardTripPlanner
+    +setDestination(String destination) : void
+    +setDuration(int duration) : void
+    +setAccommodation(String accommodation) : void
+    +addActivity(String activity) : void
+    +describe() : void
+}
+
+note right of TripPlanner
+defines expected trip planning operations.
+end note
+
+note right of StandardTripPlanner
+existing class with incompatible interface.
+end note
+
+note right of TripPlannerAdapter
+converts TripPlanner interface calls into StandardTripPlanner methods.
+end note
+
+Main -> TripPlanner
+TripPlanner <|.. TripPlannerAdapter : implements
+TripPlannerAdapter --> StandardTripPlanner : uses
+@enduml
