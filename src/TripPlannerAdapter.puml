@@ -2,47 +2,43 @@
 class Main {
     +main(String[]) : void
 }
-interface TripPlanner {
-    +setDestination(String destination) : void
-    +setDuration(int duration) : void
-    +setAccommodation(String accommodation) : void
-    +addActivity(String activity) : void
-    +describe() : void
-}
-class StandardTripPlanner {
-    -String destination
-    -int duration
-    -String accommodation
-    -String activity
 
-    +setDestination(String destination) : void
-    +setDuration(int duration) : void
-    +setAccommodation(String accommodation) : void
-    +addActivity(String activity) : void
-    +showPlan() : void
+interface TripPlanner {
+    +planTrip(String destination, int days) : void
+    +bookAccommodation(String place) : void
+    +showFullPlan() : void
 }
+
+class TravelSystem {
+    -city : String
+    -duration : int
+    -hotelName : String
+
+    +createTrip(String city, int duration) : void
+    +reserveAccommodation(String hotelName) : void
+    +displayInfo() : void
+}
+
 class TripPlannerAdapter {
-    -adaptee: StandardTripPlanner
-    +setDestination(String destination) : void
-    +setDuration(int duration) : void
-    +setAccommodation(String accommodation) : void
-    +addActivity(String activity) : void
-    +describe() : void
+    -adaptee : TravelSystem
+    +planTrip(String destination, int days) : void
+    +bookAccommodation(String place) : void
+    +showFullPlan() : void
 }
 
 note right of TripPlanner
-defines expected trip planning operations.
+Defines the interface expected by the client.
 end note
 
-note right of StandardTripPlanner
-existing class with incompatible interface.
+note right of TravelSystem
+Existing class with an incompatible interface.
 end note
 
 note right of TripPlannerAdapter
-converts TripPlanner interface calls into StandardTripPlanner methods.
+Converts TripPlanner interface calls into TravelSystem methods.
 end note
 
-Main -> TripPlanner
+Main -> TripPlanner : uses
 TripPlanner <|.. TripPlannerAdapter : implements
-TripPlannerAdapter --> StandardTripPlanner : uses
+TripPlannerAdapter --> TravelSystem : uses
 @enduml

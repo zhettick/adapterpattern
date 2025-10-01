@@ -1,75 +1,59 @@
-import java.util.ArrayList;
-import java.util.List;
-
-// Target interface(standard trip planning interface expected by the client)
+// Target interface — the interface the client expects to use
 interface TripPlanner {
-    void setDestination(String destination); // Set the trip destination
+    void planTrip(String destination, int days); // Plan a trip with destination and duration
 
-    void setDuration(int duration); // Set the number of days
+    void bookAccommodation(String place);       // Book accommodation for the trip
 
-    void setAccommodation(String accommodation); // Set the type of accommodation
-
-    void addActivity(String activity); // Add an activity to the trip
-
-    void describe(); // Show the final trip plan
+    void showFullPlan();                        // Show the final plan to the user
 }
 
-// Adaptee(class with a different interface)
-class StandardTripPlanner {
-    private String destination;
+// Adaptee — existing class with a different interface
+class TravelSystem {
+    private String city;
     private int duration;
-    private String accommodation;
-    private String activity;
+    private String hotelName;
 
-    List<String> activities = new ArrayList<>();
-
-    public void setDestination(String destination) {
-        this.destination = destination;
-    }
-
-    public void setDuration(int duration) {
+    // Creates a basic trip plan
+    public void createTrip(String city, int duration) {
+        this.city = city;
         this.duration = duration;
+        System.out.println("...Creating a trip to " + city + " for " + duration + " days...");
     }
 
-    public void setAccommodation(String accommodation) {
-        this.accommodation = accommodation;
+    // Reserves accommodation
+    public void reserveAccommodation(String hotelName) {
+        this.hotelName = hotelName;
+        System.out.println("...Reserving accommodation at: " + hotelName + " ...");
     }
 
-    public void addActivity(String activity) {
-        activities.add(activity);
-    }
-
-    public void showPlan() { // Display the trip plan
-        System.out.println("Trip to " + destination + " for " + duration + " days in " + accommodation + ". Activities that you will do there: " + String.join(", ", activities));
+    // Displays trip info
+    public void displayInfo() {
+        System.out.println("Final trip plan:");
+        System.out.println("- Destination: " + city);
+        System.out.println("- Duration: " + duration + " days");
+        System.out.println("- Hotel: " + hotelName);
     }
 }
 
-// Adapter(makes StandardTripPlanner compatible with the TripPlanner interface)
-public class TripPlannerAdapter implements TripPlanner {
-    private StandardTripPlanner standardTripPlanner = new StandardTripPlanner();
+// Adapter — makes TravelSystem compatible with TripPlanner interface
+class TripPlannerAdapter implements TripPlanner {
+    private TravelSystem travelSystem = new TravelSystem();
 
+    // Adapts planTrip() to createTrip()
     @Override
-    public void setDestination(String destination) {
-        standardTripPlanner.setDestination(destination);
+    public void planTrip(String destination, int days) {
+        travelSystem.createTrip(destination, days);
     }
 
+    // Adapts bookAccommodation() to reserveStay()
     @Override
-    public void setDuration(int duration) {
-        standardTripPlanner.setDuration(duration);
+    public void bookAccommodation(String place) {
+        travelSystem.reserveAccommodation(place);
     }
 
+    // Adapts showFullPlan() to displayItinerary()
     @Override
-    public void setAccommodation(String accommodation) {
-        standardTripPlanner.setAccommodation(accommodation);
-    }
-
-    @Override
-    public void addActivity(String activity) {
-        standardTripPlanner.addActivity(activity);
-    }
-
-    @Override
-    public void describe() {
-        standardTripPlanner.showPlan();
+    public void showFullPlan() {
+        travelSystem.displayInfo();
     }
 }
